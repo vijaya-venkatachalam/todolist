@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+	<h1>To-Do Dashboard</h1>
+	<ul>
+		{% for task in tasks %}
+		<li>
+			{{ task.title }}
+			{% if task.done %}(Done){% endif %}
+		</li>
+		{% endfor %}
+	</ul>
+{% endblock %}
