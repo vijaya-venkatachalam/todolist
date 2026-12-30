@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, abort, url_for, flash, redirect
+from flask import Blueprint, render_template, abort, url_for, flash, redirect,request
+from app.forms import TaskForm
 
 
 main = Blueprint("main", __name__)
@@ -32,3 +33,12 @@ def task_api(task_id):
         return redirect(url_for('main.home'))
     return render_template("dashboard.html")
 
+@main.route('tasks/new', methods=["GET", "POST"])
+def create_task():
+    form = TaskForm()
+    if form.validate_on_submit():
+        flash(f"Task {form.title.data} added to To-Do list")
+        return redirect(url_for('main.dashboard'))
+    return render_template('create.html', form=form)
+
+    

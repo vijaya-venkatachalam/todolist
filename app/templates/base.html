@@ -5,8 +5,8 @@
 	</head>
 	<body>
 		<nav>
-			<a href="{{ url_for('main.home') }}">Home</a>
-			<a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+			<a href="{{ url_for('main.home') }}">To-Do Home</a>
+			<a href="{{ url_for('main.dashboard') }}">To-Do Dashboard</a>
 		</nav>
 		<main>
 			{% for message in get_flashed_messages() %}
