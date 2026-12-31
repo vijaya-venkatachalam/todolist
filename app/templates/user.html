@@ -1,6 +1,18 @@
-<html>
-	<title>Hello</title>
-	<body>
-		<h1>Greetings {{ username }}</h1>
-	</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+	{{ form.hidden_tag() }}
+
+	<p>
+	{{ form.username.label }}
+	{{ form.username() }}
+	</p>
+
+	<p>
+	{{ form.email.label }}
+	{{ form.email() }}
+	</p>
+
+	{{ form.submit() }}
+</form>
+{% endblock %}
