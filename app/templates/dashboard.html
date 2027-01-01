@@ -2,11 +2,19 @@
 {% block content %}
 	<h1>To-Do Dashboard</h1>
 	<ul>
-		{% for task in tasks %}
-		<li>
-			{{ task.title }}
-			{% if task.done %}(Done){% endif %}
-		</li>
+		{% for user in users %}
+			{% if (user.tasks|length) %}
+				User: {{ user.username }}
+				<p>
+				List of tasks:
+				{% for task in user.tasks %}
+				<li>
+					{{ task.title }}
+					{% if task.completed %}(Done){% endif %}
+				</li>
+				{% endfor %}
+				</p>
+			{% endif %}
 		{% endfor %}
 	</ul>
 {% endblock %}

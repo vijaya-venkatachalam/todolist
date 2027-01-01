@@ -16,12 +16,13 @@ def home():
 
 @main.route('/dashboard')
 def dashboard():
-    tasks = [
-            {"title": "move isa", "done" : False},
-            {"title": "b/f at Taste cafe", "done": True},
-            {"title": "sort mortgage", "done": False}
-            ]
-    return render_template("dashboard.html", tasks=tasks)
+#    stmt = db.select(Task)
+#    result = db.session.execute(stmt)
+#    tasks = result.scalars().all()
+    stmt = db.select(User)
+    result = db.session.execute(stmt)
+    users = result.scalars().all()
+    return render_template("dashboard.html", users=users)
 
 @main.route('/user/<username>')
 def user(username):
@@ -100,4 +101,3 @@ def add_task():
             raise
         return redirect(url_for('main.dashboard'))
     return render_template('create.html', form=form)
-
